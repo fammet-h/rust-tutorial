@@ -1,0 +1,652 @@
+id: beginner
+name: Rust 入門
+durationMinutes: 60
+description: Rustを初めて学ぶ人向けの基礎問題です。
+coverage:
+  - { topic: 変数・型・関数・制御構造, questionCount: 13 }
+  - { topic: コレクション・文字列, questionCount: 7 }
+  - { topic: 所有権・借用, questionCount: 4 }
+  - { topic: 構造体・列挙型・トレイト・ジェネリクス, questionCount: 7 }
+  - { topic: エラー処理, questionCount: 1 }
+  - { topic: モジュール・Cargo・マクロ・イテレーター, questionCount: 8 }
+questions:
+  - topic: |-
+      変数とミュータビリティ
+    prompt: |-
+      Rust で値をあとから変更できる変数を宣言する書き方はどれですか？
+    options:
+      - |-
+          var score = 10;
+      - |-
+          let mut score = 10;
+      - |-
+          let score = mut 10;
+      - |-
+          mut score := 10;
+    answer: 1
+    explanation: |-
+      Rust の変数は既定で不変です。変更するには `let mut` と書きます。Python の変数のように常に再代入できるわけではありません。
+  - topic: |-
+      型
+    prompt: |-
+      型注釈がない `let count = 3;` の `count` に推論される型はどれですか？
+    options:
+      - |-
+          f64
+      - |-
+          String
+      - |-
+          i32
+      - |-
+          usize
+    answer: 2
+    explanation: |-
+      整数リテラルの既定の型は `i32` です。用途に応じて `u32` や `usize` などを明示できます。
+  - topic: |-
+      関数
+    prompt: |-
+      Rust の関数で値を返すとき、最後の式について正しい説明はどれですか？
+    options:
+      - |-
+          最後の式にセミコロンを付けず、戻り値にする
+      - |-
+          return キーワードが必須
+      - |-
+          print! した値が戻り値になる
+      - |-
+          関数の戻り値は常にタプル
+    answer: 0
+    explanation: |-
+      関数末尾の式はセミコロンを付けないと戻り値になります。`fn double(x: i32) -> i32 { x * 2 }` のように書けます。
+  - topic: |-
+      条件分岐
+    prompt: |-
+      Rust の `if` 式について正しい説明はどれですか？
+    options:
+      - |-
+          条件には整数を使う
+      - |-
+          各分岐の値を式の結果として返せる
+      - |-
+          else は必ず書く
+      - |-
+          条件の括弧は必須
+    answer: 1
+    explanation: |-
+      `if` は式なので `let label = if score > 0 { "正" } else { "ゼロ以下" };` のように値を返せます。条件は `bool` 型で、分岐の型は一致させます。
+  - topic: |-
+      コレクション
+    prompt: |-
+      要素数を実行中に増減できる、同じ型の値を並べるコレクションはどれですか？
+    options:
+      - |-
+          配列 `[T; N]`
+      - |-
+          ベクター `Vec<T>`
+      - |-
+          タプル `(T, U)`
+      - |-
+          スライス `&[T]`
+    answer: 1
+    explanation: |-
+      `Vec<T>` はヒープ上に確保され、実行中に伸縮できます。配列 `[T; N]` の長さは型の一部として固定されています。
+  - topic: |-
+      所有権
+    prompt: |-
+      `String` を `let b = a;` と代入した直後、通常 `a` を使えないのはなぜですか？
+    options:
+      - |-
+          代入で文字列が空になるため
+      - |-
+          所有権が `b` にムーブするため
+      - |-
+          a が自動的に null になるため
+      - |-
+          String は一度しか比較できないため
+    answer: 1
+    explanation: |-
+      `String` のような値は代入で所有権が移り、元の変数は使えなくなります。両方で使うには `a.clone()`、読み取りだけなら参照を使います。
+  - topic: |-
+      借用
+    prompt: |-
+      値を所有権ごと移さずに関数へ読み取り専用で渡す型はどれですか？
+    options:
+      - |-
+          `&T`
+      - |-
+          `mut T`
+      - |-
+          `Box<T>`
+      - |-
+          `Option<T>`
+    answer: 0
+    explanation: |-
+      `&T` は不変参照です。借用した値を読み取れますが変更できません。変更が必要な場合は `&mut T` を使います。
+  - topic: |-
+      構造体
+    prompt: |-
+      構造体 `Point { x: i32, y: i32 }` の値を作る式はどれですか？
+    options:
+      - |-
+          `Point(x: 2, y: 5)`
+      - |-
+          `Point { x: 2, y: 5 }`
+      - |-
+          `new Point(2, 5)`
+      - |-
+          `struct Point = (2, 5)`
+    answer: 1
+    explanation: |-
+      構造体の値は `Point { x: 2, y: 5 }` のようにフィールド名を指定して作ります。`impl Point` ブロックに関連関数やメソッドを書けます。
+  - topic: |-
+      列挙型と Option
+    prompt: |-
+      Rust で「値があるかもしれない」を表す標準の型はどれですか？
+    options:
+      - |-
+          `Maybe<T>`
+      - |-
+          `Option<T>`
+      - |-
+          `Nullable<T>`
+      - |-
+          `Result<T>`
+    answer: 1
+    explanation: |-
+      `Option<T>` は `Some(T)` または `None` です。値がない可能性を型で表し、存在確認をコンパイラーに促します。
+  - topic: |-
+      エラー処理
+    prompt: |-
+      成功時の値または失敗時のエラーを返す標準の型はどれですか？
+    options:
+      - |-
+          `Option<T>`
+      - |-
+          `Error<T>`
+      - |-
+          `Result<T, E>`
+      - |-
+          `Either<T>`
+    answer: 2
+    explanation: |-
+      `Result<T, E>` は `Ok(T)` または `Err(E)` を表します。`?` 演算子を使うと、エラーを呼び出し元へ簡潔に伝播できます。
+  - topic: |-
+      ループ
+    prompt: |-
+      条件が真である間くり返すループを書くキーワードはどれですか？
+    options:
+      - |-
+          `repeat`
+      - |-
+          `while`
+      - |-
+          `loop while`
+      - |-
+          `until`
+    answer: 1
+    explanation: |-
+      `while condition { ... }` は条件が真の間くり返します。`loop` は明示的に抜けるまで無限にくり返す場合に使います。
+  - topic: |-
+      ループ
+    prompt: |-
+      Rust で無限ループを開始するキーワードはどれですか？
+    options:
+      - |-
+          `forever`
+      - |-
+          `while true` だけ
+      - |-
+          `loop`
+      - |-
+          `repeat`
+    answer: 2
+    explanation: |-
+      `loop { ... }` は無限ループです。`break` で抜けられ、`break value` の値をループ式の結果にすることもできます。
+  - topic: |-
+      範囲
+    prompt: |-
+      `for n in 1..4` が取り出す整数の範囲はどれですか？
+    options:
+      - |-
+          1, 2, 3
+      - |-
+          1, 2, 3, 4
+      - |-
+          0, 1, 2, 3
+      - |-
+          2, 3, 4
+    answer: 0
+    explanation: |-
+      `1..4` は終端の4を含まない範囲なので、1、2、3を順に取り出します。終端も含めるには `1..=4` と書きます。
+  - topic: |-
+      文字列
+    prompt: |-
+      所有権を持ち、実行中に内容を変更できる文字列型はどれですか？
+    options:
+      - |-
+          `char`
+      - |-
+          `String`
+      - |-
+          `&str`
+      - |-
+          `str`
+    answer: 1
+    explanation: |-
+      `String` は所有権を持つ伸縮可能な文字列です。`&str` は文字列スライスで、文字列の一部を借用して参照します。
+  - topic: |-
+      文字列
+    prompt: |-
+      文字列リテラル `"hello"` の型はどれですか？
+    options:
+      - |-
+          `String`
+      - |-
+          `&str`
+      - |-
+          `char`
+      - |-
+          `Vec<char>`
+    answer: 1
+    explanation: |-
+      文字列リテラルは `&str` 型です。プログラムに埋め込まれた文字列データへの不変参照として扱われます。
+  - topic: |-
+      ベクター
+    prompt: |-
+      可変な `Vec<i32>` の末尾に値を追加するメソッドはどれですか？
+    options:
+      - |-
+          `add`
+      - |-
+          `push`
+      - |-
+          `insert_end`
+      - |-
+          `append_one`
+    answer: 1
+    explanation: |-
+      `push` はベクターの末尾に要素を追加します。例: `let mut values = vec![1, 2]; values.push(3);`。
+  - topic: |-
+      ベクター
+    prompt: |-
+      `vec![10, 20, 30]` の要素数を取得するメソッドはどれですか？
+    options:
+      - |-
+          `count()`
+      - |-
+          `size()`
+      - |-
+          `len()`
+      - |-
+          `length`
+    answer: 2
+    explanation: |-
+      コレクションの要素数は `len()` で取得できます。`Vec` の `len()` が返す型は `usize` です。
+  - topic: |-
+      タプル
+    prompt: |-
+      タプル `let pair = (7, "hi");` の1番目の要素へアクセスする書き方はどれですか？
+    options:
+      - |-
+          `pair[0]`
+      - |-
+          `pair.0`
+      - |-
+          `pair.first`
+      - |-
+          `pair{0}`
+    answer: 1
+    explanation: |-
+      タプルの要素には `pair.0`、`pair.1` のように番号でアクセスします。配列やベクターの添字構文とは異なります。
+  - topic: |-
+      配列
+    prompt: |-
+      `let scores = [0; 4];` が作る配列の内容はどれですか？
+    options:
+      - |-
+          `[0]`
+      - |-
+          `[0, 4]`
+      - |-
+          `[0, 0, 0, 0]`
+      - |-
+          空の配列
+    answer: 2
+    explanation: |-
+      `[value; length]` は同じ値を指定した長さだけ並べた配列を作ります。この例は0が4個です。
+  - topic: |-
+      パターンマッチ
+    prompt: |-
+      `match` 式について正しい説明はどれですか？
+    options:
+      - |-
+          一致する分岐がなくてもコンパイルできる
+      - |-
+          対象の全てのケースを処理する必要がある
+      - |-
+          整数型にしか使えない
+      - |-
+          分岐の結果は必ず bool 型
+    answer: 1
+    explanation: |-
+      `match` は網羅的である必要があります。全てのケースを列挙するか、残りを `_` で受け取ります。
+  - topic: |-
+      パターンマッチ
+    prompt: |-
+      `match value { 1 => ..., _ => ... }` の `_` は何を表しますか？
+    options:
+      - |-
+          値がないこと
+      - |-
+          型エラー
+      - |-
+          それまでに一致しなかった全てのケース
+      - |-
+          範囲の開始位置
+    answer: 2
+    explanation: |-
+      `_` は残りの全ての値に一致するワイルドカードパターンです。一般的な既定分岐として使えます。
+  - topic: |-
+      メソッド
+    prompt: |-
+      構造体に関連するメソッドを定義するブロックのキーワードはどれですか？
+    options:
+      - |-
+          `class`
+      - |-
+          `impl`
+      - |-
+          `method`
+      - |-
+          `def`
+    answer: 1
+    explanation: |-
+      `impl TypeName { ... }` ブロックに、その型に関連する関数やメソッドを定義します。
+  - topic: |-
+      メソッド
+    prompt: |-
+      メソッド定義の `&self` が表すものはどれですか？
+    options:
+      - |-
+          値の所有権を受け取る
+      - |-
+          不変参照としてインスタンスを借用する
+      - |-
+          可変参照としてインスタンスを借用する
+      - |-
+          常に新しいインスタンスを作る
+    answer: 1
+    explanation: |-
+      `&self` は `self: &Self` の省略形で、インスタンスを不変参照として借用します。変更するメソッドでは `&mut self` を使います。
+  - topic: |-
+      可変借用
+    prompt: |-
+      構造体のメソッドからインスタンスの値を変更するためのレシーバーはどれですか？
+    options:
+      - |-
+          `self`
+      - |-
+          `&self`
+      - |-
+          `&mut self`
+      - |-
+          `mut &self`
+    answer: 2
+    explanation: |-
+      `&mut self` はインスタンスへの可変参照です。呼び出し側の値も `mut` で宣言する必要があります。
+  - topic: |-
+      トレイト
+    prompt: |-
+      Rust のトレイトが主に定義するものはどれですか？
+    options:
+      - |-
+          型が実装できる共通の振る舞い
+      - |-
+          実行時のメモリ領域
+      - |-
+          変数のスコープ
+      - |-
+          パッケージの依存関係
+    answer: 0
+    explanation: |-
+      トレイトは型が提供するメソッドなどの共通の振る舞いを定義します。Python のプロトコルや抽象基底クラスに似た役割を持ちます。
+  - topic: |-
+      ジェネリクス
+    prompt: |-
+      複数の型で使える関数を作るときに使う仕組みはどれですか？
+    options:
+      - |-
+          ジェネリクス
+      - |-
+          マクロだけ
+      - |-
+          モジュール
+      - |-
+          クロージャ
+    answer: 0
+    explanation: |-
+      ジェネリクスを使うと、型パラメーターを持つ再利用可能な関数や型を定義できます。例: `fn identity<T>(x: T) -> T { x }`。
+  - topic: |-
+      クロージャ
+    prompt: |-
+      Rust のクロージャを表す基本的な構文はどれですか？
+    options:
+      - |-
+          `fn(x) => x + 1`
+      - |-
+          `|x| x + 1`
+      - |-
+          `lambda x: x + 1`
+      - |-
+          `(x) -> x + 1`
+    answer: 1
+    explanation: |-
+      Rust のクロージャは `|引数| 式` の形で書きます。例: `let add_one = |x| x + 1;`。
+  - topic: |-
+      イテレーター
+    prompt: |-
+      ベクターの要素を借用しながら順に処理する一般的な方法はどれですか？
+    options:
+      - |-
+          `values.each(...)`
+      - |-
+          `values.iter()`
+      - |-
+          `values.borrow_all()`
+      - |-
+          `values.loop()`
+    answer: 1
+    explanation: |-
+      `iter()` はコレクションの要素を不変参照として順に取り出すイテレーターを返します。所有権は移動しません。
+  - topic: |-
+      イテレーター
+    prompt: |-
+      `values.iter().map(|n| n * 2)` は主に何をしますか？
+    options:
+      - |-
+          元の値を削除する
+      - |-
+          各要素を変換するイテレーターを作る
+      - |-
+          要素数を返す
+      - |-
+          ベクターを自動で並べ替える
+    answer: 1
+    explanation: |-
+      `map` は各要素にクロージャを適用するイテレーターを作ります。結果をコレクションに集めるには `collect()` などを使います。
+  - topic: |-
+      モジュール
+    prompt: |-
+      Rust のコードをモジュールにまとめるキーワードはどれですか？
+    options:
+      - |-
+          `package`
+      - |-
+          `module`
+      - |-
+          `mod`
+      - |-
+          `namespace`
+    answer: 2
+    explanation: |-
+      `mod` キーワードでモジュールを宣言します。モジュールを使ってコードを整理し、名前の衝突を防げます。
+  - topic: |-
+      可視性
+    prompt: |-
+      モジュールの外から項目を使えるようにするキーワードはどれですか？
+    options:
+      - |-
+          `public`
+      - |-
+          `export`
+      - |-
+          `pub`
+      - |-
+          `open`
+    answer: 2
+    explanation: |-
+      Rust の項目は既定でプライベートです。外部に公開するには `pub` を付けます。
+  - topic: |-
+      Cargo
+    prompt: |-
+      Cargo プロジェクトの依存クレートを `Cargo.toml` に記述する節はどれですか？
+    options:
+      - |-
+          `[imports]`
+      - |-
+          `[dependencies]`
+      - |-
+          `[packages]`
+      - |-
+          `[crates]`
+    answer: 1
+    explanation: |-
+      外部クレートは `Cargo.toml` の `[dependencies]` 節に追加します。Cargo が取得とビルドを管理します。
+  - topic: |-
+      Cargo
+    prompt: |-
+      Rust プロジェクトをビルドして実行する標準的なコマンドはどれですか？
+    options:
+      - |-
+          `cargo run`
+      - |-
+          `rust run`
+      - |-
+          `cargo start`
+      - |-
+          `rustc start`
+    answer: 0
+    explanation: |-
+      `cargo run` は必要なビルドを行い、実行可能なバイナリを起動します。
+  - topic: |-
+      Cargo
+    prompt: |-
+      Rust プロジェクトのテストを実行するCargoコマンドはどれですか？
+    options:
+      - |-
+          `cargo verify`
+      - |-
+          `cargo check-test`
+      - |-
+          `cargo test`
+      - |-
+          `rust test`
+    answer: 2
+    explanation: |-
+      `cargo test` はテストをビルドして実行します。通常の単体テストはソース内に記述できます。
+  - topic: |-
+      マクロ
+    prompt: |-
+      `println!` の末尾に `!` があることが示すものはどれですか？
+    options:
+      - |-
+          非同期関数である
+      - |-
+          マクロである
+      - |-
+          戻り値が必ず文字列である
+      - |-
+          危険な処理をする
+    answer: 1
+    explanation: |-
+      `println!` はマクロです。Rust のマクロ呼び出しには通常 `!` が付きます。
+  - topic: |-
+      整数型
+    prompt: |-
+      配列やベクターのインデックスに一般的に使われる符号なし整数型はどれですか？
+    options:
+      - |-
+          `i8`
+      - |-
+          `f64`
+      - |-
+          `usize`
+      - |-
+          `char`
+    answer: 2
+    explanation: |-
+      `usize` は対象プラットフォームのポインター幅に対応する符号なし整数型で、コレクションの長さやインデックスによく使います。
+  - topic: |-
+      文字型
+    prompt: |-
+      Rust の `char` 型について正しい説明はどれですか？
+    options:
+      - |-
+          常にASCIIの1バイト
+      - |-
+          Unicodeスカラー値を表す
+      - |-
+          任意の長さの文字列を表す
+      - |-
+          数値を格納できない
+    answer: 1
+    explanation: |-
+      `char` はUnicodeスカラー値を表し、常に4バイトです。UTF-8文字列では文字が複数バイトになる場合があります。
+  - topic: |-
+      定数
+    prompt: |-
+      Rust で定数を宣言するキーワードはどれですか？
+    options:
+      - |-
+          `const`
+      - |-
+          `static let`
+      - |-
+          `final`
+      - |-
+          `define`
+    answer: 0
+    explanation: |-
+      `const` で定数を宣言します。定数には型注釈が必要で、コンパイル時に評価できる値を指定します。
+  - topic: |-
+      シャドーイング
+    prompt: |-
+      Rust のシャドーイングについて正しい説明はどれですか？
+    options:
+      - |-
+          同じ名前の変数を再度 `let` で宣言できる
+      - |-
+          変数名は一度しか使えない
+      - |-
+          可変変数だけで使える
+      - |-
+          スコープを越えて変数を隠す機能
+    answer: 0
+    explanation: |-
+      `let` で同じ名前を再宣言すると、以前の値をシャドーイングできます。型を変える場合にも使えます。
+  - topic: |-
+      所有権
+    prompt: |-
+      整数型の値を別の変数に代入したとき、一般に元の変数も使えるのはなぜですか？
+    options:
+      - |-
+          整数は `Copy` トレイトを実装しているため
+      - |-
+          Rust は所有権を使わないため
+      - |-
+          全ての値が自動で clone されるため
+      - |-
+          整数はヒープに保存されるため
+    answer: 0
+    explanation: |-
+      `i32` などの単純な整数型は `Copy` を実装しています。代入時に値がコピーされるので、元の変数も引き続き使えます。

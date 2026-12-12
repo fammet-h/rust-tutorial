@@ -1,0 +1,43 @@
+name: Publish GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install Rust and WebAssembly target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - name: Install Trunk
+        run: cargo install --locked trunk
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Build Leptos site
+        working-directory: site
+        run: trunk build --release --public-url /rust-tutorial/ --dist dist-pages
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist-pages
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

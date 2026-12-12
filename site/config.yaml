@@ -1,0 +1,25 @@
+pageTitle: Rust Mini Test
+metaDescription: Rust学習試験です。入門・基礎・実践の3レベルから選べます。
+themeColor: "#f2f6fb"
+locale: ja
+
+languageName: Rust
+languageVersion: "1.100.1"
+releaseUrl: https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/
+
+brandMark: R
+brandName: Rust Mini Test
+
+eyebrow: RUST
+title: Rust Mini Test
+subtitle: 入門・基礎・実践からレベルを選べます。
+body: 回答ごとにRust公式ドキュメントの解説を確認できます。
+highlights:
+  - 3つのレベル
+  - 各40問
+  - 順番・シャッフル
+disclaimer: AIが生成した独自問題です。正解・解説は未検証です。
+
+quizAriaLabel: Rust Mini Test
+quizKicker: 問題のレベルを選択してください。
+documentationLabel: Rust公式ドキュメント

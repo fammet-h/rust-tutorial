@@ -1,0 +1,548 @@
+id: practical
+name: Rust 実践
+durationMinutes: 75
+description: Rustを業務で使う場面を想定した問題です。
+coverage:
+  - { topic: 開発環境, questionCount: 1 }
+  - { topic: コーディング規約, questionCount: 2 }
+  - { topic: Rustの言語仕様, questionCount: 7 }
+  - { topic: 構造体・トレイト, questionCount: 3 }
+  - { topic: 型システム, questionCount: 2 }
+  - { topic: テキスト処理, questionCount: 4 }
+  - { topic: 数値処理, questionCount: 0 }
+  - { topic: 日付・時刻, questionCount: 2 }
+  - { topic: データ型・アルゴリズム, questionCount: 5 }
+  - { topic: OS・ランタイムサービス, questionCount: 2 }
+  - { topic: ファイル・ディレクトリ, questionCount: 2 }
+  - { topic: 圧縮・永続化, questionCount: 0 }
+  - { topic: データフォーマット, questionCount: 2 }
+  - { topic: インターネット上のデータ, questionCount: 2 }
+  - { topic: HTML・XML, questionCount: 0 }
+  - { topic: テスト, questionCount: 3 }
+  - { topic: デバッグ, questionCount: 2 }
+  - { topic: 暗号関連, questionCount: 1 }
+  - { topic: 並行・並列処理, questionCount: 0 }
+questions:
+  - topic: 開発環境
+    prompt: 1つのCargoプロジェクトで複数の関連クレートをまとめて管理する仕組みはどれですか？
+    options:
+      - |-
+          Cargo workspace
+      - |-
+          rustup channel
+      - |-
+          cargo profile
+      - |-
+          Rust edition
+    answer: 0
+    explanation: Cargo workspaceは複数のパッケージをまとめ、共有の依存解決やビルドを行う仕組みです。
+  - topic: コーディング規約
+    prompt: Rustコードの標準的な整形を適用するコマンドはどれですか？
+    options:
+      - |-
+          cargo fmt
+      - |-
+          cargo fix
+      - |-
+          cargo doc
+      - |-
+          cargo tree
+    answer: 0
+    explanation: cargo fmtはrustfmtを実行します。プロジェクトで一貫したコード整形を保てます。
+  - topic: コーディング規約
+    prompt: コンパイラーの警告に加えて、よくある誤りや改善点を検出するツールはどれですか？
+    options:
+      - |-
+          Clippy
+      - |-
+          rustdoc
+      - |-
+          rust-analyzer
+      - |-
+          rustfmt
+    answer: 0
+    explanation: ClippyはRustのlint集です。cargo clippyで実行し、品質や慣用表現に関する指摘を確認できます。
+  - topic: Rustの言語仕様
+    prompt: ある値の所有権を別の変数へ移した後、元の変数を使えなくなる動作を何と呼びますか？
+    options:
+      - |-
+          move
+      - |-
+          borrow
+      - |-
+          shadow
+      - |-
+          copy
+    answer: 0
+    explanation: moveでは所有権が移動し、元の束縛は無効になります。コピー可能な型にはCopyが使われます。
+  - topic: Rustの言語仕様
+    prompt: 値を変更する可能性がある参照を作る正しい組み合わせはどれですか？
+    options:
+      - |-
+          let value = 1; let reference = &mut value;
+      - |-
+          let mut value = 1; let reference = &value;
+      - |-
+          let mut value = 1; let reference = &mut value;
+      - |-
+          let value = 1; let reference = &value;
+    answer: 2
+    explanation: 可変借用には参照先の可変束縛が必要です。&mut Tは同じ範囲に同時に1つだけ許されます。
+  - topic: Rustの言語仕様
+    prompt: 引数の型や戻り値の型を推論できるクロージャの基本構文はどれですか？
+    options:
+      - |-
+          |x| x + 1
+      - |-
+          fn(x) => x + 1
+      - |-
+          lambda x: x + 1
+      - |-
+          (x) -> x + 1
+    answer: 0
+    explanation: Rustのクロージャは|引数| 本体の形式で書きます。使用箇所から型が推論されます。
+  - topic: Rustの言語仕様
+    prompt: Option値のうちSomeだけを簡潔に処理し、Noneは何もしない構文はどれですか？
+    options:
+      - |-
+          if let Some(value) = item { ... }
+      - |-
+          while Some(value) = item { ... }
+      - |-
+          match Some(value) => { ... }
+      - |-
+          let Some(value) else { ... }
+    answer: 0
+    explanation: if letは一つのパターンだけを照合する条件分岐です。全てのケースを処理するmatchより簡潔です。
+  - topic: Rustの言語仕様
+    prompt: Option<T>の値をSome(T)またはNoneとして必ず網羅して分岐する構文はどれですか？
+    options:
+      - |-
+          match
+      - |-
+          if only
+      - |-
+          while let only
+      - |-
+          unwrap
+    answer: 0
+    explanation: matchは網羅的なパターンマッチです。Noneを含む全ケースか、ワイルドカードを処理する必要があります。
+  - topic: Rustの言語仕様
+    prompt: Vecの要素を変換するイテレーター操作を、実際に走査する前に組み立てるメソッドはどれですか？
+    options:
+      - |-
+          map
+      - |-
+          collect
+      - |-
+          count
+      - |-
+          fold_now
+    answer: 0
+    explanation: mapは遅延評価される変換イテレーターを返します。collectなどの終端操作を呼ぶまで処理されません。
+  - topic: Rustの言語仕様
+    prompt: Resultのエラーを呼び出し元へ返し、成功時は値を取り出す演算子はどれですか？
+    options:
+      - |-
+          ?
+      - |-
+          !
+      - |-
+          ->
+      - |-
+          ::
+    answer: 0
+    explanation: ?はErrを早期リターンし、Okの値を取り出します。呼び出し元の戻り値型がエラーを受け入れる必要があります。
+  - topic: 構造体・トレイト
+    prompt: フィールドを持つデータ型を宣言する構文はどれですか？
+    options:
+      - |-
+          struct User { id: u64 }
+      - |-
+          class User { id: u64 }
+      - |-
+          type User = { id: u64 }
+      - |-
+          record User { id: u64 }
+    answer: 0
+    explanation: structは複数の関連フィールドをまとめる型を宣言します。クラス継承の代わりに合成やトレイトを使います。
+  - topic: 構造体・トレイト
+    prompt: 型に関連関数やメソッドを実装するキーワードはどれですか？
+    options:
+      - |-
+          impl
+      - |-
+          class
+      - |-
+          extend
+      - |-
+          def
+    answer: 0
+    explanation: impl Type { ... }に固有のメソッドを定義します。impl Trait for Typeならトレイトを実装します。
+  - topic: 構造体・トレイト
+    prompt: 構造体の各フィールドをデバッグ形式で表示できるようにする属性はどれですか？
+    options:
+      - |-
+          #[derive(Debug)]
+      - |-
+          #[derive(Display)]
+      - |-
+          #[debug]
+      - |-
+          #[repr(Debug)]
+    answer: 0
+    explanation: derive(Debug)はDebug実装を自動生成します。println!の{:?}や{:#?}で値を確認できます。
+  - topic: 型システム
+    prompt: 複数の具体型に対して共通の関数を定義するとき、型パラメーターに使う構文はどれですか？
+    options:
+      - |-
+          fn identity<T>(value: T) -> T
+      - |-
+          fn identity(value: Any)
+      - |-
+          generic fn identity(value)
+      - |-
+          fn identity<T: dynamic>(value)
+    answer: 0
+    explanation: ジェネリクスの型パラメーターは山括弧で宣言します。必要に応じてトレイト境界も指定できます。
+  - topic: 型システム
+    prompt: 関数が受け取る型に特定の振る舞いを要求する記法はどれですか？
+    options:
+      - |-
+          T: Display
+      - |-
+          T implements Display
+      - |-
+          T extends Display
+      - |-
+          T has Display
+    answer: 0
+    explanation: >-
+      T: Displayはトレイト境界です。Displayを実装する型だけがその関数に渡せることを表します。
+  - topic: テキスト処理
+    prompt: 文字列を空白で区切り、各語を借用して順に処理するメソッドはどれですか？
+    options:
+      - |-
+          split_whitespace
+      - |-
+          split_chars
+      - |-
+          tokenize
+      - |-
+          words
+    answer: 0
+    explanation: split_whitespaceは空白列で分割した&strのイテレーターを返します。元のStringを複製しません。
+  - topic: テキスト処理
+    prompt: 文字列textが部分文字列"rust"を含むか調べるメソッドはどれですか？
+    options:
+      - |-
+          text.contains("rust")
+      - |-
+          text.has("rust")
+      - |-
+          text.find_all("rust")
+      - |-
+          text.includes("rust")
+    answer: 0
+    explanation: str::containsは部分文字列が含まれる場合にtrueを返します。大文字小文字は区別されます。
+  - topic: テキスト処理
+    prompt: 文字列から先頭と末尾の空白を取り除いたスライスを返すメソッドはどれですか？
+    options:
+      - |-
+          trim
+      - |-
+          strip
+      - |-
+          strip_edges
+      - |-
+          clean
+    answer: 0
+    explanation: trimは両端の空白を取り除いた&strを返します。元のStringそのものは変更しません。
+  - topic: テキスト処理
+    prompt: UTF-8文字列をバイト列として参照するメソッドはどれですか？
+    options:
+      - |-
+          as_bytes
+      - |-
+          bytes_mut
+      - |-
+          to_chars
+      - |-
+          encode_utf8
+    answer: 0
+    explanation: str::as_bytesはUTF-8表現へのバイトスライスを返します。文字単位で扱うならcharsを使います。
+  - topic: 日付・時刻
+    prompt: 単調増加時計で経過時間を測る標準型はどれですか？
+    options:
+      - |-
+          std::time::Instant
+      - |-
+          std::time::SystemTime
+      - |-
+          std::time::Duration
+      - |-
+          std::time::Date
+    answer: 0
+    explanation: Instantは経過時間測定用の単調時計です。暦上の日時にはSystemTimeや外部日時クレートを検討します。
+  - topic: 日付・時刻
+    prompt: 2つのInstant間の経過時間を表す型はどれですか？
+    options:
+      - |-
+          Duration
+      - |-
+          DateTime
+      - |-
+          Interval
+      - |-
+          Span
+    answer: 0
+    explanation: std::time::Durationは秒とナノ秒で表す時間幅です。Instant::elapsedやduration_sinceで得られます。
+  - topic: データ型・アルゴリズム
+    prompt: Vecを比較関数なしで昇順に並べ替えるメソッドはどれですか？
+    options:
+      - |-
+          sort
+      - |-
+          sort_unstable_by
+      - |-
+          order
+      - |-
+          arrange
+    answer: 0
+    explanation: sortはOrdを実装する要素を昇順に安定ソートします。順序を保持しなくてよければsort_unstableも使えます。
+  - topic: データ型・アルゴリズム
+    prompt: ソート済みsliceから値を二分探索するメソッドはどれですか？
+    options:
+      - |-
+          binary_search
+      - |-
+          find_sorted
+      - |-
+          search_tree
+      - |-
+          lower_bound
+    answer: 0
+    explanation: binary_searchはResult<usize, usize>を返します。Okは一致位置、Errは挿入可能位置です。
+  - topic: データ型・アルゴリズム
+    prompt: イテレーターの各要素を1つの値にまとめる操作はどれですか？
+    options:
+      - |-
+          fold
+      - |-
+          map
+      - |-
+          filter
+      - |-
+          take
+    answer: 0
+    explanation: foldは初期値と集約クロージャを使い、要素を順に1つの結果へ畳み込みます。
+  - topic: データ型・アルゴリズム
+    prompt: HashMapでキーkeyの値を更新し、存在しないときだけ初期値を入れるAPIはどれですか？
+    options:
+      - |-
+          entry(key).or_insert(value)
+      - |-
+          insert_if_missing(key, value)
+      - |-
+          get_or_add(key, value)
+      - |-
+          ensure(key, value)
+    answer: 0
+    explanation: entry APIのor_insertはキーが未登録の場合に値を挿入し、その値への可変参照を返します。
+  - topic: データ型・アルゴリズム
+    prompt: Vecの要素を条件で絞り込むイテレーターメソッドはどれですか？
+    options:
+      - |-
+          filter
+      - |-
+          map
+      - |-
+          fold
+      - |-
+          scan
+    answer: 0
+    explanation: filterは述語がtrueになる要素だけを通します。元の要素への参照を処理する場合があります。
+  - topic: OS・ランタイムサービス
+    prompt: コマンドライン引数をイテレーターとして取得する標準関数はどれですか？
+    options:
+      - |-
+          std::env::args
+      - |-
+          std::process::args
+      - |-
+          std::io::args
+      - |-
+          std::cli::arguments
+    answer: 0
+    explanation: std::env::argsは実行ファイル名を含む引数を返します。任意のOS文字列を扱う場合はargs_osを使います。
+  - topic: OS・ランタイムサービス
+    prompt: 環境変数を読み取る標準関数はどれですか？
+    options:
+      - |-
+          std::env::var
+      - |-
+          std::process::env
+      - |-
+          std::io::getenv
+      - |-
+          std::env::read
+    answer: 0
+    explanation: std::env::varは環境変数をResult<String, VarError>として読み取ります。存在しない場合も処理できます。
+  - topic: ファイル・ディレクトリ
+    prompt: ファイル全体をUTF-8文字列として読み込む標準関数はどれですか？
+    options:
+      - |-
+          std::fs::read_to_string
+      - |-
+          std::io::read_text
+      - |-
+          std::fs::open_string
+      - |-
+          std::path::read
+    answer: 0
+    explanation: read_to_stringはファイルを読み、UTF-8として解釈してStringを返します。失敗はio::Resultです。
+  - topic: ファイル・ディレクトリ
+    prompt: パスをOS依存の文字列を含めて扱う標準型はどれですか？
+    options:
+      - |-
+          std::path::PathBuf
+      - |-
+          std::string::String
+      - |-
+          std::fs::FileName
+      - |-
+          std::env::Path
+    answer: 0
+    explanation: PathBufは所有するパス、Pathは借用パスを表します。単純なStringよりOSのパス操作に適しています。
+  - topic: データフォーマット
+    prompt: JSONの文字列をRust構造体に復元するserde_jsonの関数はどれですか？
+    options:
+      - |-
+          serde_json::from_str
+      - |-
+          serde_json::to_string
+      - |-
+          serde_json::parse_file
+      - |-
+          serde_json::decode
+    answer: 0
+    explanation: from_strはJSONテキストをDeserialize可能な型に変換します。対象型には通常Deserializeをderiveします。
+  - topic: データフォーマット
+    prompt: Rustの値をJSON文字列へシリアライズするserde_jsonの関数はどれですか？
+    options:
+      - |-
+          serde_json::to_string
+      - |-
+          serde_json::from_str
+      - |-
+          serde_json::serialize
+      - |-
+          serde_json::encode
+    answer: 0
+    explanation: to_stringはSerializeを実装した値をJSON文字列へ変換します。構造体ではSerializeをderiveできます。
+  - topic: インターネット上のデータ
+    prompt: TCP接続上でHTTPリクエストとレスポンスを扱うRustの標準ライブラリ層はどれですか？
+    options:
+      - |-
+          標準ライブラリには高水準HTTPクライアントがない
+      - |-
+          std::http::Client
+      - |-
+          std::net::Http
+      - |-
+          std::web::fetch
+    answer: 0
+    explanation: 標準ライブラリのstd::netはTCPなどを提供しますが、高水準HTTPクライアントはreqwest等の外部クレートを使います。
+  - topic: インターネット上のデータ
+    prompt: HTTPリクエスト失敗を扱う高水準クライアントを追加するとき、一般的に使われるクレートはどれですか？
+    options:
+      - |-
+          reqwest
+      - |-
+          rustfmt
+      - |-
+          serde_yaml
+      - |-
+          rayon
+    answer: 0
+    explanation: reqwestはHTTPクライアントクレートです。同期・非同期機能を選び、TLSなどのfeatureも設定します。
+  - topic: テスト
+    prompt: Rustの単体テスト関数を含むモジュールに付ける属性はどれですか？
+    options:
+      - |-
+          #[cfg(test)]
+      - |-
+          #[test]
+      - |-
+          #[unit]
+      - |-
+          #[testing]
+    answer: 0
+    explanation: >-
+      #[cfg(test)]はテスト構成時だけモジュールをコンパイルします。個々のテスト関数には#[test]を付けます。
+  - topic: テスト
+    prompt: 条件がtrueであることを確認し、falseならテストを失敗させるマクロはどれですか？
+    options:
+      - |-
+          assert!
+      - |-
+          check!
+      - |-
+          ensure!
+      - |-
+          verify!
+    answer: 0
+    explanation: assert!は条件がfalseならテストを失敗させます。値を比較するassert_eq!もよく使われます。
+  - topic: テスト
+    prompt: 関数がpanicすることを確認するテスト属性はどれですか？
+    options:
+      - |-
+          #[should_panic]
+      - |-
+          #[expect_error]
+      - |-
+          #[panic_test]
+      - |-
+          #[fails]
+    answer: 0
+    explanation: >-
+      #[should_panic]を付けるとpanicが起きるテストになります。可能ならResultを返すテストも利用できます。
+  - topic: デバッグ
+    prompt: デバッガーが停止する目印をソースに置く標準マクロはどれですか？
+    options:
+      - |-
+          dbg!
+      - |-
+          debug!
+      - |-
+          breakpoint!
+      - |-
+          trace!
+    answer: 0
+    explanation: dbg!は式の値と位置を標準エラーへ出力して値を返します。調査後は不要な呼び出しを削除します。
+  - topic: デバッグ
+    prompt: コンパイル時にデバッグ情報を含めやすい標準のCargoプロファイルはどれですか？
+    options:
+      - |-
+          dev
+      - |-
+          release
+      - |-
+          testless
+      - |-
+          production
+    answer: 0
+    explanation: devプロファイルは開発時の短いビルドとデバッグを重視します。releaseは最適化を重視します。
+  - topic: 暗号関連
+    prompt: 暗号学的ハッシュが必要なRustアプリで取るべき方針はどれですか？
+    options:
+      - |-
+          実績のある暗号クレートを選び用途に合うアルゴリズムを使う
+      - |-
+          独自アルゴリズムを作る
+      - |-
+          DefaultHasherをパスワード保存に使う
+      - |-
+          暗号化とハッシュを同じものとして扱う
+    answer: 0
+    explanation: 暗号用途では監査実績のあるクレートを利用します。標準のDefaultHasherは暗号学的用途を保証しません。

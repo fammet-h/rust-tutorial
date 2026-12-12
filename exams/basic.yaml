@@ -1,0 +1,538 @@
+id: basic
+name: Rust 基礎
+durationMinutes: 60
+description: Rustの文法基礎を幅広く確認します。
+coverage:
+  - { topic: 実行環境・Cargo・開発ツール, questionCount: 4 }
+  - { topic: 変数・型・関数・式, questionCount: 6 }
+  - { topic: 制御構造, questionCount: 5 }
+  - { topic: コレクション・文字列・並べ替え, questionCount: 9 }
+  - { topic: モジュール・可視性, questionCount: 2 }
+  - { topic: 入出力・フォーマット, questionCount: 4 }
+  - { topic: エラー・Result・Option, questionCount: 5 }
+  - { topic: 構造体・メソッド・トレイト, questionCount: 3 }
+  - { topic: イテレーター, questionCount: 2 }
+questions:
+  - topic: Rustの実行環境
+    prompt: Rustプログラムを実行するためにソースをコンパイルし、実行ファイルを起動するCargoコマンドはどれですか？
+    options:
+      - |-
+          cargo build
+      - |-
+          cargo run
+      - |-
+          cargo fmt
+      - |-
+          cargo doc
+    answer: 1
+    explanation: cargo runは必要なビルドを行って実行します。cargo buildはビルドだけ、cargo fmtは整形、cargo docはドキュメント生成です。
+  - topic: ツールチェーン
+    prompt: Rustのツールチェーンをインストールし、stable版などの切り替えを管理する公式ツールはどれですか？
+    options:
+      - |-
+          rustfmt
+      - |-
+          rustup
+      - |-
+          rustdoc
+      - |-
+          clippy
+    answer: 1
+    explanation: rustupはRustのインストーラー兼ツールチェーン管理ツールです。rustfmtは整形、rustdocは文書生成に使います。
+  - topic: 変数
+    prompt: 整数を変更可能な変数として宣言するRustの書き方はどれですか？
+    options:
+      - |-
+          let count = 1;
+      - |-
+          let mut count = 1;
+      - |-
+          mut let count = 1;
+      - |-
+          var count = 1;
+    answer: 1
+    explanation: letで宣言した変数は既定で不変です。再代入する変数にはlet mutを付けます。
+  - topic: 型推論
+    prompt: 型注釈のないlet count = 3;で、整数リテラルに推論される既定の型はどれですか？
+    options:
+      - |-
+          i8
+      - |-
+          i32
+      - |-
+          u64
+      - |-
+          f64
+    answer: 1
+    explanation: 整数リテラルの既定型はi32です。必要に応じてu64などを型注釈で指定できます。
+  - topic: 関数
+    prompt: 関数末尾の式を戻り値にするための説明として正しいものはどれですか？
+    options:
+      - |-
+          末尾にセミコロンを付けない
+      - |-
+          returnを必ず書く
+      - |-
+          println!で出力する
+      - |-
+          関数名に戻り値型を書く
+    answer: 0
+    explanation: Rustではセミコロンのない末尾の式が戻り値になります。戻り値型は->で宣言します。
+  - topic: 条件式
+    prompt: Rustのif条件に使える値の型はどれですか？
+    options:
+      - |-
+          bool
+      - |-
+          整数なら何でもよい
+      - |-
+          Option<bool>を暗黙変換した値
+      - |-
+          文字列
+    answer: 0
+    explanation: 条件式はbool型である必要があります。Rustでは0や空文字列をfalseとして扱いません。
+  - topic: 文字列
+    prompt: 可変長の所有文字列を表す標準ライブラリの型はどれですか？
+    options:
+      - |-
+          String
+      - |-
+          str
+      - |-
+          char
+      - |-
+          Text
+    answer: 0
+    explanation: Stringは所有権を持ち、内容を伸縮できます。strは文字列スライスの型で、通常&strとして参照します。
+  - topic: フォーマット出力
+    prompt: 変数nameの値を文字列に埋め込んで標準出力へ表示するマクロはどれですか？
+    options:
+      - |-
+          println!("{name}")
+      - |-
+          print(name)
+      - |-
+          echo!(name)
+      - |-
+          format!(name)
+    answer: 0
+    explanation: println!はフォーマット文字列を出力し、末尾に改行します。format!は同様の書式でStringを作ります。
+  - topic: if式
+    prompt: let label = if score > 0 { "正" } else { "ゼロ" }; の説明として正しいものはどれですか？
+    options:
+      - |-
+          ifは値を返す式として使える
+      - |-
+          条件に整数が必要
+      - |-
+          分岐の戻り値型は異なってよい
+      - |-
+          elseはRustでは書けない
+    answer: 0
+    explanation: ifは式なので値を返せます。各分岐の値は同じ型に揃える必要があります。
+  - topic: 型変換
+    prompt: 文字列"42"をu32へ変換し、変換失敗も扱える方法はどれですか？
+    options:
+      - |-
+          "42" as u32
+      - |-
+          "42".parse::<u32>()
+      - |-
+          u32("42")
+      - |-
+          convert("42")
+    answer: 1
+    explanation: parseはResultを返すため、無効な入力を型で表現して処理できます。asは文字列の数値変換には使えません。
+  - topic: ループ
+    prompt: 1, 2, 3を順に取り出すforループの範囲式はどれですか？
+    options:
+      - |-
+          1..=3
+      - |-
+          1..3
+      - |-
+          0..3
+      - |-
+          1...3
+    answer: 0
+    explanation: 半開範囲1..3は終端3を含みません。1..=3なら1から3までを含みます。
+  - topic: while
+    prompt: 条件がtrueの間くり返すループの書き方はどれですか？
+    options:
+      - |-
+          while 条件 { ... }
+      - |-
+          repeat 条件 { ... }
+      - |-
+          loop 条件 { ... }
+      - |-
+          for 条件 while { ... }
+    answer: 0
+    explanation: while 条件 { ... }は条件がtrueである間くり返します。ループ本体で状態を更新する必要があります。
+  - topic: loop
+    prompt: breakで抜けるまで無条件にくり返すループを作るキーワードはどれですか？
+    options:
+      - |-
+          loop
+      - |-
+          repeat
+      - |-
+          forever
+      - |-
+          continue
+    answer: 0
+    explanation: loopは無限ループを作ります。breakで終了でき、break 値でループ式の値を返すこともできます。
+  - topic: match
+    prompt: match式で全てのパターンを列挙しないとき、残りの値を受け取る記号はどれですか？
+    options:
+      - |-
+          _
+      - |-
+          *
+      - |-
+          default
+      - |-
+          ...
+    answer: 0
+    explanation: _はワイルドカードで、まだ一致していない全てのケースを受け取ります。matchは網羅的である必要があります。
+  - topic: continue
+    prompt: ループの現在の反復を終え、次の反復へ進むキーワードはどれですか？
+    options:
+      - |-
+          continue
+      - |-
+          next
+      - |-
+          skip
+      - |-
+          pass
+    answer: 0
+    explanation: continueは現在の反復の残りを飛ばします。passに相当する何もしない文はRustにはありません。
+  - topic: 配列
+    prompt: let values = [0; 4]; が作る値はどれですか？
+    options:
+      - |-
+          要素0が4個の固定長配列
+      - |-
+          要素が1個で値が4
+      - |-
+          長さ4の空ベクター
+      - |-
+          0から3の範囲
+    answer: 0
+    explanation: >-
+      [値; 長さ]は同じ値を指定回数並べた配列を作ります。配列の長さは型に含まれます。
+  - topic: ベクター
+    prompt: 要素を実行時に追加できる整数コレクションを作るマクロはどれですか？
+    options:
+      - |-
+          vec![1, 2, 3]
+      - |-
+          array![1, 2, 3]
+      - |-
+          Vector::new(1, 2, 3)
+      - |-
+          list![1, 2, 3]
+    answer: 0
+    explanation: vec!マクロはVecを作ります。Vecはヒープ上に要素を持ち、必要に応じて伸長します。
+  - topic: HashMap
+    prompt: キーと値の組を保持する標準コレクション型はどれですか？
+    options:
+      - |-
+          HashMap<K, V>
+      - |-
+          Vec<(K, V)>だけ
+      - |-
+          Pair<K, V>
+      - |-
+          Dictionary<K, V>
+    answer: 0
+    explanation: std::collections::HashMapはキーから値を検索するハッシュマップです。利用時は標準ライブラリからuseします。
+  - topic: タプル
+    prompt: タプルpairの0番目の要素へアクセスするRustの記法はどれですか？
+    options:
+      - |-
+          pair.0
+      - |-
+          pair[0]
+      - |-
+          pair::0
+      - |-
+          pair.first()
+    answer: 0
+    explanation: タプルの要素はpair.0やpair.1で参照します。配列やVecのような添字とは異なります。
+  - topic: スライス
+    prompt: ベクター全体を所有権を移さずに不変で借用する型はどれですか？
+    options:
+      - |-
+          &Vec<T>
+      - |-
+          &[T]
+      - |-
+          Vec<&T>
+      - |-
+          [T]
+    answer: 1
+    explanation: >-
+      &[T]は連続した要素へのスライス参照です。Vecから&values[..]のように作れます。
+  - topic: モジュール
+    prompt: Rustソースでモジュールを宣言するキーワードはどれですか？
+    options:
+      - |-
+          mod
+      - |-
+          module
+      - |-
+          package
+      - |-
+          namespace
+    answer: 0
+    explanation: modでモジュールを宣言します。ファイルやインラインのブロックでコードを整理できます。
+  - topic: 可視性
+    prompt: モジュール外から関数を使えるようにする修飾子はどれですか？
+    options:
+      - |-
+          pub
+      - |-
+          public
+      - |-
+          export
+      - |-
+          open
+    answer: 0
+    explanation: Rustの項目は既定でプライベートです。公開する関数や型にpubを付けます。
+  - topic: 標準入力
+    prompt: 標準入力から1行読む標準ライブラリの関数を含む型はどれですか？
+    options:
+      - |-
+          std::io::stdin
+      - |-
+          std::env::input
+      - |-
+          std::fs::read_line
+      - |-
+          std::console::read
+    answer: 0
+    explanation: std::io::stdin().read_line(&mut buffer)で1行読み取れます。読み取り結果はResultで返ります。
+  - topic: Result
+    prompt: 成功値TまたはエラーEを表す型はどれですか？
+    options:
+      - |-
+          Result<T, E>
+      - |-
+          Option<T>
+      - |-
+          Error<T>
+      - |-
+          Either<T>
+    answer: 0
+    explanation: Result<T, E>はOk(T)またはErr(E)を表します。失敗の可能性を型で明示します。
+  - topic: ?演算子
+    prompt: ResultがErrだった場合に呼び出し元へエラーを返す省略記法はどれですか？
+    options:
+      - |-
+          ?
+      - |-
+          !
+      - |-
+          ??
+      - |-
+          =>
+    answer: 0
+    explanation: ?は成功値を取り出し、エラーなら早期リターンします。関数の戻り値がそのエラーを受け取れる必要があります。
+  - topic: panic
+    prompt: 回復不能なプログラムエラーとして処理を停止させるマクロはどれですか？
+    options:
+      - |-
+          panic!
+      - |-
+          error!
+      - |-
+          abort!
+      - |-
+          stop!
+    answer: 0
+    explanation: panic!は実行を巻き戻すか中断します。通常の失敗にはResultを使う方が呼び出し元に処理を委ねられます。
+  - topic: Option
+    prompt: 値があるかもしれないことを表す列挙型Option<T>の「値あり」バリアントはどれですか？
+    options:
+      - |-
+          Some(T)
+      - |-
+          Ok(T)
+      - |-
+          Value(T)
+      - |-
+          Present(T)
+    answer: 0
+    explanation: Option<T>はSome(T)またはNoneです。Rustではnull相当の可能性を型で明示します。
+  - topic: ?とOption
+    prompt: Optionを返す関数内でNoneを呼び出し元へ伝播する演算子はどれですか？
+    options:
+      - |-
+          ?
+      - |-
+          unwrap!
+      - |-
+          return?
+      - |-
+          None!
+    answer: 0
+    explanation: ?はOptionに対しても使えます。Someなら値を取り出し、Noneなら呼び出し元へNoneを返します。
+  - topic: 構造体
+    prompt: Point型にxフィールド2、yフィールド5の値を作る構文はどれですか？
+    options:
+      - |-
+          Point { x: 2, y: 5 }
+      - |-
+          Point(x: 2, y: 5)
+      - |-
+          new Point(2, 5)
+      - |-
+          struct Point(2, 5)
+    answer: 0
+    explanation: 構造体の値は型名に続く波括弧でフィールドを指定して作ります。
+  - topic: impl
+    prompt: 型に関連するメソッドを定義するブロックのキーワードはどれですか？
+    options:
+      - |-
+          impl
+      - |-
+          def
+      - |-
+          methods
+      - |-
+          class
+    answer: 0
+    explanation: impl Type { ... }にメソッドや関連関数を実装します。構造体の宣言とは別に書けます。
+  - topic: トレイト
+    prompt: 複数の型が共有できる振る舞いの契約を定義する仕組みはどれですか？
+    options:
+      - |-
+          trait
+      - |-
+          interface
+      - |-
+          protocol
+      - |-
+          behavior
+    answer: 0
+    explanation: トレイトはメソッドの共通仕様を定義します。型ごとにimpl Trait for Typeで実装します。
+  - topic: イテレーター
+    prompt: Vecの要素を不変参照として順に処理するメソッドはどれですか？
+    options:
+      - |-
+          iter()
+      - |-
+          iter_mut()
+      - |-
+          into_iter()
+      - |-
+          borrow()
+    answer: 0
+    explanation: iter()は不変参照を順に返し、Vecの所有権を保持します。変更にはiter_mut()を使います。
+  - topic: String
+    prompt: Stringの末尾に&strを追加するメソッドはどれですか？
+    options:
+      - |-
+          push_str
+      - |-
+          append_str
+      - |-
+          extend_text
+      - |-
+          concat_mut
+    answer: 0
+    explanation: push_strは文字列スライスをStringの末尾へ追加します。1つのcharにはpushを使います。
+  - topic: slice
+    prompt: Vecから先頭2要素を借用するスライス式はどれですか？
+    options:
+      - |-
+          &values[0..2]
+      - |-
+          values(0, 2)
+      - |-
+          &values{0, 2}
+      - |-
+          values.slice(0..2)
+    answer: 0
+    explanation: 範囲インデックスを参照に付けて&values[0..2]と書きます。範囲外なら実行時にパニックします。
+  - topic: sort
+    prompt: Vec<i32>を昇順に並べ替えるメソッドはどれですか？
+    options:
+      - |-
+          sort()
+      - |-
+          sort_ascending()
+      - |-
+          order()
+      - |-
+          arrange()
+    answer: 0
+    explanation: スライスのsort()は要素を昇順に並べ替えます。Vecはスライス操作を利用できます。
+  - topic: 標準出力
+    prompt: 改行せずにフォーマット出力するマクロはどれですか？
+    options:
+      - |-
+          print!
+      - |-
+          println!
+      - |-
+          format!
+      - |-
+          write_line!
+    answer: 0
+    explanation: print!は末尾に改行を付けずに標準出力へ書きます。println!は改行付きです。
+  - topic: format!
+    prompt: 画面には出力せず、フォーマット済みStringを作るマクロはどれですか？
+    options:
+      - |-
+          format!
+      - |-
+          println!
+      - |-
+          write!
+      - |-
+          stringify!
+    answer: 0
+    explanation: format!は指定した書式でStringを返します。文字列を合成して変数へ保存できます。
+  - topic: iter_mut
+    prompt: Vecの各要素を可変参照として順に処理するメソッドはどれですか？
+    options:
+      - |-
+          iter_mut()
+      - |-
+          iter()
+      - |-
+          into_iter()
+      - |-
+          as_slice()
+    answer: 0
+    explanation: iter_mut()は要素への可変参照を返します。各要素を変更するにはVec自体もmutで宣言します。
+  - topic: Cargo
+    prompt: Cargo.tomlの依存クレート一覧を記述する節はどれですか？
+    options:
+      - |-
+          dependencies
+      - |-
+          imports
+      - |-
+          crates
+      - |-
+          packages
+    answer: 0
+    explanation: >-
+      [dependencies]に外部クレートを列挙します。Cargoは依存の取得とビルドを管理します。
+  - topic: rustdoc
+    prompt: ソースコードからAPIドキュメントを生成するコマンドはどれですか？
+    options:
+      - |-
+          cargo doc
+      - |-
+          cargo info
+      - |-
+          rustup doc --build
+      - |-
+          cargo readme
+    answer: 0
+    explanation: cargo docはプロジェクトと依存クレートのドキュメントを生成します。cargo doc --openでブラウザー表示もできます。

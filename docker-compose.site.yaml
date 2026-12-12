@@ -1,0 +1,23 @@
+services:
+  site:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM rust:slim-bookworm
+
+        RUN rustup target add wasm32-unknown-unknown && \
+            cargo install --locked trunk
+
+        WORKDIR /workspace/site
+        EXPOSE 8080
+        CMD ["trunk", "serve", "--address", "0.0.0.0", "--port", "8080"]
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./:/workspace
+      - site-target:/workspace/site/target
+    working_dir: /workspace/site
+    init: true
+
+volumes:
+  site-target:
